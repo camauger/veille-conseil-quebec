@@ -1,0 +1,79 @@
+# Veille Conseil Québec — packaging et outils de développement
+[project]
+name = "veille-conseil-quebec"
+version = "0.1.0"
+description = "Plateforme civique de suivi des décisions du conseil municipal de la Ville de Québec"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Christian Amauger" }]
+keywords = ["quebec", "municipal", "opengov", "transparence"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.27",
+    "pdfplumber>=0.11",
+    "pydantic>=2.7",
+    "sqlmodel>=0.0.22",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/camauger/veille-conseil-quebec"
+Repository = "https://github.com/camauger/veille-conseil-quebec"
+Issues = "https://github.com/camauger/veille-conseil-quebec/issues"
+
+[project.scripts]
+veille-conseil = "veille_conseil.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/veille_conseil"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["veille_conseil"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+packages = ["veille_conseil", "tests"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
