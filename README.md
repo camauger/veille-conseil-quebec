@@ -143,7 +143,6 @@ pytest
 ```
 veille-conseil-quebec/
 ├── README.md
-├── ROADMAP.md                   # Feuille de route (phases 0–4)
 ├── LICENSE                       # MIT pour le code
 ├── DATA-LICENSE                  # CC-BY 4.0 pour les données dérivées
 ├── pyproject.toml
@@ -152,6 +151,8 @@ veille-conseil-quebec/
 ├── .env.example                  # Modèle VEILLE_CONSEIL_CONTACT
 ├── .github/workflows/ci.yml      # Intégration continue (Ruff, Mypy, Pytest)
 ├── docs/
+│   ├── ROADMAP.md                # Feuille de route (phases 0–4)
+│   ├── strategie-ingestion.md    # Stratégie des listes d'IDs (Phase 1.1)
 │   ├── cadrage.md                # Plan stratégique en 3 sprints
 │   ├── architecture.md           # Schéma technique détaillé
 │   ├── codes-services.md         # Liste des codes (AP, GT, CE, etc.)
@@ -187,18 +188,23 @@ veille-conseil-quebec/
 
 ## Feuille de route
 
-Feuille de route détaillée : [`ROADMAP.md`](ROADMAP.md).
+Feuille de route détaillée : [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ### Sprint 1 — Ingestion et parsing (4 à 6 semaines)
 
+La Phase 1 du dépôt est découpée en **étapes 1.1 à 1.5** dans [`docs/ROADMAP.md`](docs/ROADMAP.md) (objectifs, livrables et critères de sortie par étape). Les cases ci-dessous résument le **Sprint 1** par rapport à l’état actuel du code ; elles ne remplacent pas les cases détaillées du ROADMAP.
+
 - [x] Validation que les sommaires PDF sont extractibles avec `pdfplumber` sans OCR.
 - [x] Implémentation de `downloader.py` avec rate limiting, retries HTTP et archivage local.
-- [ ] Inventaire des codes de service (AP, GT, CE, RH, FN, EN, TR, …).
+- [ ] Inventaire **complet** des codes de service sur le portail GPD et validation sur corpus ([`docs/codes-services.md`](docs/codes-services.md), étape **1.1**).
+- [x] Stratégie des listes d’IDs rédigée ([`docs/strategie-ingestion.md`](docs/strategie-ingestion.md), étape **1.1**).
 - [x] Implémentation de `parser.py` v0.1 (heuristiques sections + champs IDENTIFICATION).
 - [x] Schéma Pydantic stable (évoluera avec le terrain).
-- [x] Stockage SQLite sans Alembic pour l’instant (`create_all`, upsert par `numero`).
-- [ ] Tests sur 30 PDF couvrant les 6 arrondissements.
-- [ ] Premier contact avec le Service du greffe.
+- [x] Stockage SQLite sans Alembic pour l’instant (`create_all`, upsert par `numero`) — migration prévue en **1.5** lorsque le modèle grossit.
+- [ ] Manifeste d’ingestion et commandes CLI de synchro (étapes **1.2** et **1.3** du ROADMAP).
+- [ ] Tests sur 30 PDF couvrant les 6 arrondissements (étape **1.4**).
+- [ ] Montée en charge ~200 sommaires / critère d’erreur de parsing (étape **1.4**).
+- [ ] Premier contact avec le Service du greffe ([`docs/greffe-outreach.md`](docs/greffe-outreach.md)) — action mainteneur ; reste aussi sous Phase 0 du ROADMAP.
 
 ### Sprint 2 — Classification et recherche (4 à 6 semaines)
 
